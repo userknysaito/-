@@ -4,40 +4,95 @@
 <meta charset="UTF-8">
 <title>英単語クイズ</title>
 <style>
+  /* 全体 */
   body {
     font-family: Arial, sans-serif;
     margin: 20px;
+    background-color: #f3f6f9;
+    color: #333;
+    line-height: 1.6;
   }
 
-  #question {
-    font-size: 1.2em;
+  h2 {
+    color: #2E7D32;
+  }
+
+  /* カード風コンテナ */
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  /* 入力欄 */
+  input[type="text"], input[type="number"], #rangeInput {
     margin: 10px 0;
+    padding: 10px;
+    width: 100%;
+    font-size: 1em;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.3s;
   }
 
-  #score {
-    margin: 10px 0;
+  input[type="text"]:focus {
+    border-color: #4CAF50;
+    outline: none;
   }
 
-  #hint {
-    color: gray;
-    margin: 5px 0;
+  /* ボタン */
+  button {
+    margin: 5px 5px 5px 0;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: background-color 0.3s;
   }
 
+  button:hover {
+    background-color: #ddd;
+  }
+
+  #startButton { background-color: #4CAF50; color: white; }
+  #startButton:hover { background-color: #45a049; }
+
+  #retryButton { background-color: #f44336; color: white; }
+  #retryButton:hover { background-color: #d32f2f; }
+
+  #toggleModeButton, #autoRetryButton, #hintToggleButton {
+    background-color: #2196F3;
+    color: white;
+  }
+  #toggleModeButton:hover, #autoRetryButton:hover, #hintToggleButton:hover {
+    background-color: #1976D2;
+  }
+
+  /* 問題・スコア・ヒント */
+  #question { font-size: 1.4em; margin: 15px 0; }
+  #score { font-weight: bold; margin: 10px 0; }
+  #hint { font-style: italic; color: #666; margin-top: 5px; }
+
+  /* 間違えたリスト */
   #incorrectList {
     margin-top: 10px;
+    padding: 10px;
+    background: #fff3f3;
+    border: 1px solid #f5c2c2;
+    border-radius: 8px;
   }
 
-  input {
-    margin: 5px 0;
-    padding: 5px;
-    width: 300px; 
-  }
-
-  button {
-    margin: 5px;
-    padding: 5px 10px;
+  /* レスポンシブ対応 */
+  @media (max-width: 700px) {
+    .card { width: 95%; padding: 15px; }
   }
 </style>
+
 
 </head>
 <body>
@@ -67,7 +122,7 @@
 // --- 単語リスト ---
 // 形式: 英単語: [番号,日本語の意味,英語の意味]
 const numberToInfo = {
-   "create": [1,"を創り出す；を引き起こす","を創り出す；を引き起こす"],
+    "create": [1,"を創り出す；を引き起こす","を創り出す；を引き起こす"],
 "increase": [2,"増加する（⇔ decrease ⇒ 223）；を増やす","増加する（⇔ decrease ⇒ 223）；を増やす"],
 "improve": [3,"を向上させる；よくなる","を向上させる；よくなる"],
 "mean": [4,"を意味する；（...する）つもりである（to do）","を意味する；（...する）つもりである（to do）"],
